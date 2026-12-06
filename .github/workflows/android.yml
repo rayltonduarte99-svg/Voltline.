@@ -1,8 +1,6 @@
 name: Android (APK + AAB)
 on:
   workflow_dispatch:
-  push:
-    tags: ['v*']
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -10,6 +8,11 @@ jobs:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
     steps:
       - uses: actions/checkout@v4
+      - name: Descompactar o projeto
+        run: |
+          mkdir -p build
+          unzip -q ./*.zip -d build
+          ls build/app
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -20,18 +23,20 @@ jobs:
       - name: Aceitar licencas do Android SDK
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - run: npm install
+        working-directory: build/app
       - run: npm run build
+        working-directory: build/app
       - run: npx cap sync android
-      - run: chmod +x android/gradlew
+        working-directory: build/app
+      - run: chmod +x gradlew
+        working-directory: build/app/android
       - run: ./gradlew assembleDebug
-        working-directory: android
+        working-directory: build/app/android
       - run: ./gradlew bundleRelease
-        working-directory: android
-        env:
-          VOLTLINE_VERSION_CODE: ${{ github.run_number }}
+        working-directory: build/app/android
       - uses: actions/upload-artifact@v4
         with:
           name: voltline-android
           path: |
-            android/app/build/outputs/apk/debug/*.apk
-            android/app/build/outputs/bundle/release/*.aab
+            build/app/android/app/build/outputs/apk/debug/*.apk
+            build/app/android/app/build/outputs/bundle/release/*.aab
