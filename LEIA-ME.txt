@@ -1,0 +1,9 @@
+VOLTLINE - projeto completo e independente (nao precisa dos scripts da Manus).
+
+1) Instale o Node 22+ e, na pasta do projeto:   npm install
+2) Jogar no navegador (modo desenvolvimento):   npm run dev    -> abre http://127.0.0.1:3000
+3) Testes:                                       npm test
+4) Gerar o .exe portatil (no Windows):           npm run build:desktop   -> pasta release/
+
+Pastas: src/ (codigo), public/assets/models (astronauta e vagao .glb), electron/ (janela do .exe), tests/.
+Novidades: cenario texturizado, ceu de galaxias, nave que acende com a energia, 5 fases (45.000 de energia).

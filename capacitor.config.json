@@ -1,0 +1,8 @@
+{
+  "appId": "com.voltline.arcade",
+  "appName": "VOLTLINE",
+  "webDir": "dist",
+  "backgroundColor": "#071727",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}

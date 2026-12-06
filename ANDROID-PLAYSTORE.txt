@@ -1,0 +1,33 @@
+VOLTLINE no celular (Android, tela em pe 9:16) e Play Store
+==========================================================
+
+IMPORTANTE: a Play Store NAO aceita mais .apk para apps novos. Ela exige o formato .aab
+(Android App Bundle). O mesmo build gera os dois:
+  - .apk  -> para instalar direto no seu celular e testar
+  - .aab  -> o arquivo que voce envia na Play Console
+
+OPCAO A - sem instalar nada (recomendado): GitHub Actions
+ 1. Crie um repositorio no GitHub e envie esta pasta (o arquivo .github/workflows/android.yml ja esta pronto).
+ 2. Abra a aba Actions > "Android (APK + AAB)" > Run workflow.
+ 3. Ao terminar, baixe o artefato "voltline-android": dentro tem o APK e o AAB.
+
+OPCAO B - no seu PC com Android Studio
+ 1. npm install ; npm run build ; npx cap sync android
+ 2. npx cap open android  -> Build > Generate Signed Bundle / APK.
+
+CHAVE DE ASSINATURA (guarde com cuidado: sem ela voce nao consegue atualizar o app)
+  keytool -genkeypair -v -keystore voltline.jks -alias voltline -keyalg RSA -keysize 2048 -validity 10000
+ No GitHub: Settings > Secrets > Actions, crie:
+  VOLTLINE_KEYSTORE_BASE64   (base64 do voltline.jks:  base64 -w0 voltline.jks)
+  VOLTLINE_KEYSTORE_PASSWORD, VOLTLINE_KEY_ALIAS (voltline), VOLTLINE_KEY_PASSWORD
+ Na Play Console voce pode usar tambem a "Assinatura de apps do Google Play".
+
+PLAY CONSOLE (checklist)
+  - Conta de desenvolvedor (taxa unica de US$ 25) e app novo: nome VOLTLINE, id com.voltline.arcade
+  - Envie o .aab em Producao ou Teste interno
+  - Icone 512x512, imagem de destaque 1024x500 e pelo menos 2 capturas de tela (9:16)
+  - Politica de privacidade (o jogo nao coleta dados; tudo fica salvo no aparelho)
+  - Classificacao de conteudo e declaracao de seguranca de dados
+
+Controles no celular: arraste para os lados (troca de faixa), para cima (pula) e para baixo (desliza,
+com espera de 2 s). Loja de trajes no menu inicial: use as moedas que voce coleta para comprar cores.
