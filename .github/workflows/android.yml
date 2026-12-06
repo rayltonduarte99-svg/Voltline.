@@ -12,7 +12,18 @@ jobs:
         run: |
           mkdir -p build
           unzip -q ./*.zip -d build
-          ls build/app
+      - name: Corrigir build.gradle
+        run: |
+          python3 - <<'EOF'
+          import re
+          p = 'build/app/android/app/build.gradle'
+          s = open(p).read()
+          s = re.sub(r'versionCode .*', 'versionCode 1', s)
+          s = re.sub(r'    // Assinatura de release.*?(?=    buildTypes \{)', '', s, flags=re.S)
+          s = re.sub(r'.*if \(ksPath\) signingConfig.*\n', '', s)
+          open(p, 'w').write(s)
+          EOF
+          sed -n 1,40p build/app/android/app/build.gradle
       - uses: actions/setup-node@v4
         with:
           node-version: 22
